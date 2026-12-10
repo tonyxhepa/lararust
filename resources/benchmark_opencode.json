@@ -1,0 +1,20 @@
+{
+    "share": "disabled",
+    "update": "disable",
+    "snapshots": false,
+    "agents": {
+        "benchmark": {
+            "mode": "primary",
+            "system": "Return only one SQLite SELECT query for the given schema and task. Do not include explanations or Markdown.",
+            "steps": 1,
+            "permissions": [{"action": "*", "resource": "*", "effect": "deny"}]
+        }
+    },
+    "policies": [
+        {"action": "tool.use", "resource": "*", "effect": "deny"},
+        {"action": "mcp.use", "resource": "*", "effect": "deny"},
+        {"action": "plugin.use", "resource": "*", "effect": "deny"},
+        {"action": "skill.use", "resource": "*", "effect": "deny"},
+        {"action": "websearch.use", "resource": "*", "effect": "deny"}
+    ]
+}

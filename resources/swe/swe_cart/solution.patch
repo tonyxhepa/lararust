@@ -1,0 +1,9 @@
+--- a/cart.py
++++ b/cart.py
+@@ -12,5 +12,5 @@
+ 
+ def cart_total(items, discount_cents=0):
+     """Return the order total in cents after the discount."""
+-    total = sum(item.price for item in items)
++    total = sum(item.price * item.quantity for item in items)
+     return max(0, total - discount_cents)

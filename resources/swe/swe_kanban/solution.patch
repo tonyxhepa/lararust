@@ -1,0 +1,26 @@
+--- a/kanban.py
++++ b/kanban.py
+@@ -38,16 +38,19 @@
+         if target_column not in self._cards:
+             raise ValueError(f"unknown column: {target_column}")
+ 
+-        limit = self.wip_limits.get(target_column)
+-        if limit is not None and len(self._cards[target_column]) >= limit:
+-            raise ValueError(f"column '{target_column}' is at its WIP limit")
++        if target_column != source_column:
++            limit = self.wip_limits.get(target_column)
++            if limit is not None and len(self._cards[target_column]) >= limit:
++                raise ValueError(f"column '{target_column}' is at its WIP limit")
+ 
+         card = self._cards[source_column].pop(index)
++        card.column = target_column
+         dest = self._cards[target_column]
+         if position is None:
+             dest.append(card)
+         else:
+-            dest.insert(position, card)
++            clamped = max(0, min(position, len(dest)))
++            dest.insert(clamped, card)
+         return card
+ 
+     def cards_in(self, column):

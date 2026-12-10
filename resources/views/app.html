@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f7f8fa">
+        <title>BenchLab · Coding benchmarks</title>
+        <link rel="icon" href="/benchlab.svg" type="image/svg+xml">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700">
+        <script>
+            (function () {
+                try {
+                    var pref = localStorage.getItem('bench_appearance') || 'system';
+                    var dark =
+                        pref === 'dark' ||
+                        (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                    document.documentElement.classList.toggle('dark', dark);
+                    var meta = document.querySelector('meta[name="theme-color"]');
+                    if (meta) meta.setAttribute('content', dark ? '#15171b' : '#f7f8fa');
+                } catch (_) {}
+            })();
+        </script>
+
+        {{ vite_react_refresh() }}
+        {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
+        {{ inertia_head }}
+    </head>
+    <body class="bench-body antialiased">
+        {{ inertia }}
+    </body>
+</html>

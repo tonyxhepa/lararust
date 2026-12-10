@@ -1,0 +1,568 @@
+{
+  "py_schedule": [
+    {
+      "name": "Diamond and disconnected node",
+      "input": {
+        "durations": {
+          "A": 2,
+          "B": 3,
+          "C": 1,
+          "D": 4,
+          "Z": 0
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "A",
+          0,
+          2
+        ],
+        [
+          "B",
+          2,
+          5
+        ],
+        [
+          "C",
+          2,
+          3
+        ],
+        [
+          "D",
+          5,
+          9
+        ],
+        [
+          "Z",
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "Duplicate edges and zero durations",
+      "input": {
+        "durations": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "A",
+          0,
+          0
+        ],
+        [
+          "B",
+          0,
+          0
+        ],
+        [
+          "C",
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "Cycle in disconnected component",
+      "input": {
+        "durations": {
+          "A": 1,
+          "B": 2,
+          "C": 3
+        },
+        "edges": [
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "B"
+          ]
+        ]
+      },
+      "expected": {
+        "error": "cycle"
+      }
+    },
+    {
+      "name": "Self cycle",
+      "input": {
+        "durations": {
+          "A": 0
+        },
+        "edges": [
+          [
+            "A",
+            "A"
+          ]
+        ]
+      },
+      "expected": {
+        "error": "cycle"
+      }
+    },
+    {
+      "name": "Multiple sources and unsorted names",
+      "input": {
+        "durations": {
+          "z": 9,
+          "a": 2,
+          "m": 1
+        },
+        "edges": [
+          [
+            "z",
+            "m"
+          ],
+          [
+            "a",
+            "m"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "a",
+          0,
+          2
+        ],
+        [
+          "m",
+          9,
+          10
+        ],
+        [
+          "z",
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "Empty graph",
+      "input": {
+        "durations": {},
+        "edges": []
+      },
+      "expected": []
+    }
+  ],
+  "py_intervals": [
+    {
+      "name": "Nested and disjoint peaks",
+      "input": [
+        [
+          "A",
+          1,
+          10
+        ],
+        [
+          "A",
+          2,
+          4
+        ],
+        [
+          "A",
+          5,
+          7
+        ],
+        [
+          "A",
+          10,
+          12
+        ]
+      ],
+      "expected": [
+        [
+          "A",
+          2,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "Simultaneous boundary changes",
+      "input": [
+        [
+          "A",
+          0,
+          5
+        ],
+        [
+          "A",
+          0,
+          5
+        ],
+        [
+          "A",
+          5,
+          8
+        ],
+        [
+          "A",
+          5,
+          8
+        ]
+      ],
+      "expected": [
+        [
+          "A",
+          2,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "name": "Independent rooms and negative ticks",
+      "input": [
+        [
+          "B",
+          4,
+          7
+        ],
+        [
+          "A",
+          -3,
+          2
+        ],
+        [
+          "A",
+          -3,
+          0
+        ],
+        [
+          "B",
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          "A",
+          2,
+          -3,
+          3
+        ],
+        [
+          "B",
+          1,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "Large sparse tick range",
+      "input": [
+        [
+          "Z",
+          -1000000000,
+          0
+        ],
+        [
+          "Z",
+          0,
+          1000000000
+        ]
+      ],
+      "expected": [
+        [
+          "Z",
+          1,
+          -1000000000,
+          2000000000
+        ]
+      ]
+    },
+    {
+      "name": "Later larger peak resets duration",
+      "input": [
+        [
+          "A",
+          0,
+          4
+        ],
+        [
+          "A",
+          7,
+          10
+        ],
+        [
+          "A",
+          8,
+          9
+        ]
+      ],
+      "expected": [
+        [
+          "A",
+          2,
+          8,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "Empty bookings",
+      "input": [],
+      "expected": []
+    }
+  ],
+  "py_ledger": [
+    {
+      "name": "Order and insufficient funds",
+      "input": {
+        "balances": {
+          "B": 0,
+          "A": 10
+        },
+        "transfers": [
+          [
+            "one",
+            "A",
+            "B",
+            7
+          ],
+          [
+            "two",
+            "A",
+            "B",
+            4
+          ],
+          [
+            "three",
+            "B",
+            "A",
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "balances": [
+          [
+            "A",
+            5
+          ],
+          [
+            "B",
+            5
+          ]
+        ],
+        "rejected": [
+          "two"
+        ]
+      }
+    },
+    {
+      "name": "Rejected ids remain consumed",
+      "input": {
+        "balances": {
+          "A": 0,
+          "B": 10
+        },
+        "transfers": [
+          [
+            "x",
+            "A",
+            "B",
+            1
+          ],
+          [
+            "y",
+            "B",
+            "A",
+            5
+          ],
+          [
+            "x",
+            "A",
+            "B",
+            1
+          ],
+          [
+            "y",
+            "A",
+            "B",
+            3
+          ]
+        ]
+      },
+      "expected": {
+        "balances": [
+          [
+            "A",
+            5
+          ],
+          [
+            "B",
+            5
+          ]
+        ],
+        "rejected": [
+          "x"
+        ]
+      }
+    },
+    {
+      "name": "Unknown accounts and nonpositive amounts",
+      "input": {
+        "balances": {
+          "A": 5
+        },
+        "transfers": [
+          [
+            "a",
+            "A",
+            "X",
+            1
+          ],
+          [
+            "b",
+            "X",
+            "A",
+            1
+          ],
+          [
+            "c",
+            "A",
+            "A",
+            0
+          ],
+          [
+            "d",
+            "A",
+            "A",
+            -2
+          ]
+        ]
+      },
+      "expected": {
+        "balances": [
+          [
+            "A",
+            5
+          ]
+        ],
+        "rejected": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "name": "Self transfers still validate balance",
+      "input": {
+        "balances": {
+          "A": 5
+        },
+        "transfers": [
+          [
+            "a",
+            "A",
+            "A",
+            5
+          ],
+          [
+            "b",
+            "A",
+            "A",
+            6
+          ]
+        ]
+      },
+      "expected": {
+        "balances": [
+          [
+            "A",
+            5
+          ]
+        ],
+        "rejected": [
+          "b"
+        ]
+      }
+    },
+    {
+      "name": "Exact integer arithmetic and full balance",
+      "input": {
+        "balances": {
+          "z": 9007199254740993,
+          "a": 0
+        },
+        "transfers": [
+          [
+            "x",
+            "z",
+            "a",
+            9007199254740993
+          ]
+        ]
+      },
+      "expected": {
+        "balances": [
+          [
+            "a",
+            9007199254740993
+          ],
+          [
+            "z",
+            0
+          ]
+        ],
+        "rejected": []
+      }
+    },
+    {
+      "name": "Empty ledger",
+      "input": {
+        "balances": {},
+        "transfers": []
+      },
+      "expected": {
+        "balances": [],
+        "rejected": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+    "bookings": {
+        "Nested bookings and a touching boundary": {
+            "rows": [[1,"A",1,10], [2,"A",2,4], [3,"A",5,7], [4,"A",10,12], [5,"A",15,16]],
+            "coverage": [["A",1,12,4], ["A",15,16,1]],
+            "occupancy": [["A",2,2,4]],
+            "booking_gaps": [["A",12,15,3]]
+        },
+        "Simultaneous arrivals and departures": {
+            "rows": [[1,"A",0,5], [2,"A",5,8], [3,"A",0,5], [4,"A",5,8]],
+            "coverage": [["A",0,8,4]],
+            "occupancy": [["A",2,0,8]],
+            "booking_gaps": []
+        },
+        "Independent rooms and disjoint peak periods": {
+            "rows": [[1,"B",4,7], [2,"A",3,7], [3,"B",2,3], [4,"A",4,5], [5,"A",2,4]],
+            "coverage": [["A",2,7,3], ["B",2,3,1], ["B",4,7,1]],
+            "occupancy": [["A",2,3,2], ["B",1,2,4]],
+            "booking_gaps": [["B",3,4,1]]
+        },
+        "Shared starts and negative ticks": {
+            "rows": [[1,"Z",-3,2], [2,"Z",-3,0], [3,"Z",-3,1], [4,"Z",2,3], [5,"Z",7,8]],
+            "coverage": [["Z",-3,3,4], ["Z",7,8,1]],
+            "occupancy": [["Z",3,-3,3]],
+            "booking_gaps": [["Z",3,7,4]]
+        }
+    },
+    "dependencies": {
+        "Diamond with a direct shortcut": {
+            "rows": [["A","B",2], ["A","C",1], ["B","D",3], ["C","D",4], ["A","D",2], ["D","E",1]],
+            "prerequisites": [["B","A",1], ["C","A",1], ["D","A",1], ["D","B",1], ["D","C",1], ["E","A",2], ["E","B",2], ["E","C",2], ["E","D",1]],
+            "critical_paths": [["E",6,2]]
+        },
+        "Several sources and disconnected targets": {
+            "rows": [["B","C",2], ["X","Y",1], ["A","C",2], ["C","E",4], ["C","D",1]],
+            "prerequisites": [["C","A",1], ["C","B",1], ["D","A",2], ["D","B",2], ["D","C",1], ["E","A",2], ["E","B",2], ["E","C",1], ["Y","X",1]],
+            "critical_paths": [["D",3,2], ["E",6,2], ["Y",1,1]]
+        },
+        "A heavier edge beats a longer chain": {
+            "rows": [["A","B",1], ["B","C",2], ["C","F",3], ["A","F",7], ["A","G",4]],
+            "prerequisites": [["B","A",1], ["C","A",2], ["C","B",1], ["F","A",1], ["F","B",2], ["F","C",1], ["G","A",1]],
+            "critical_paths": [["F",7,1], ["G",4,1]]
+        },
+        "Two successive forks and joins": {
+            "rows": [["A","B",2], ["A","C",2], ["B","D",2], ["C","D",2], ["D","E",2], ["D","F",1], ["E","G",1], ["F","G",2]],
+            "prerequisites": [["B","A",1], ["C","A",1], ["D","A",2], ["D","B",1], ["D","C",1], ["E","A",3], ["E","B",2], ["E","C",2], ["E","D",1], ["F","A",3], ["F","B",2], ["F","C",2], ["F","D",1], ["G","A",4], ["G","B",3], ["G","C",3], ["G","D",2], ["G","E",1], ["G","F",1]],
+            "critical_paths": [["G",7,4]]
+        }
+    },
+    "purchases": {
+        "Multiple purchases on a day and zero spending": {
+            "rows": [[1,"Ada",1,2], [2,"Ada",1,3], [3,"Ada",2,10], [4,"Ada",3,0], [5,"Ada",7,8], [6,"Ada",8,2]],
+            "streak": [["Ada",1,3,3]],
+            "median": [["Ada",1,5], ["Ada",2,7.5], ["Ada",3,5], ["Ada",7,6.5], ["Ada",8,5]],
+            "sessions": [["Ada",1,3,3,15],["Ada",7,8,2,10]]
+        },
+        "Tied streaks for different customers": {
+            "rows": [[1,"Bo",1,1], [2,"Ada",10,3], [3,"Bo",2,1], [4,"Ada",11,8], [5,"Bo",4,10], [6,"Ada",13,100], [7,"Bo",5,4], [8,"Ada",14,100]],
+            "streak": [["Ada",10,11,2], ["Bo",1,2,2]],
+            "median": [["Ada",10,3], ["Ada",11,5.5], ["Ada",13,8], ["Ada",14,54], ["Bo",1,1], ["Bo",2,1], ["Bo",4,1], ["Bo",5,2.5]],
+            "sessions": [["Ada",10,14,4,211],["Bo",1,5,4,16]]
+        },
+        "Sparse days on both window boundaries": {
+            "rows": [[1,"Kai",14,0], [2,"Kai",1,90], [3,"Kai",20,7], [4,"Kai",8,40], [5,"Kai",7,10]],
+            "streak": [["Kai",7,8,2]],
+            "median": [["Kai",1,90], ["Kai",7,50], ["Kai",8,25], ["Kai",14,20], ["Kai",20,3.5]],
+            "sessions": [["Kai",1,1,1,90],["Kai",7,8,2,50],["Kai",14,14,1,0],["Kai",20,20,1,7]]
+        },
+        "A later streak spanning day zero": {
+            "rows": [[1,"Eve",-3,3], [2,"Eve",-1,1], [3,"Eve",0,10], [4,"Eve",1,19], [5,"Eve",2,51], [6,"Eve",3,30], [7,"Eve",4,21], [8,"Eve",5,25]],
+            "streak": [["Eve",-1,5,7]],
+            "median": [["Eve",-3,3], ["Eve",-1,2], ["Eve",0,3], ["Eve",1,6.5], ["Eve",2,10], ["Eve",3,14.5], ["Eve",4,20], ["Eve",5,21]],
+            "sessions": [["Eve",-3,5,8,160]]
+        }
+    }
+}
